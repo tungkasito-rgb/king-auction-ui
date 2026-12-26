@@ -107,7 +107,7 @@ public class AuctionSetupScreen extends Screen {
             if (minecraft != null && minecraft.player != null) {
                 ItemStack held = minecraft.player.getMainHandItem();
                 if (!held.isEmpty()) {
-                    ResourceLocation id = BuiltInRegistries.ITEM.getKey(held.getItem());
+                    Identifier id = BuiltInRegistries.ITEM.getKey(held.getItem());
                     state.itemId = id.toString();
                     state.itemDisplayName = held.getHoverName().getString();
                     state.quantity = held.getCount();
@@ -203,7 +203,7 @@ public class AuctionSetupScreen extends Screen {
             graphics.fill(contentX, top + 34, left + PANEL_W - 14, top + 114, 0x99162038);
             graphics.renderOutline(contentX, top + 34, (left + PANEL_W - 14) - contentX, 80, 0xFF3182CE);
 
-            ResourceLocation id = ResourceLocation.tryParse(state.itemId);
+            Identifier id = Identifier.tryParse(state.itemId);
             Item item = id != null ? BuiltInRegistries.ITEM.getOptional(id).orElse(Items.ELYTRA) : Items.ELYTRA;
             ItemStack preview = new ItemStack(item, Math.max(1, state.quantity));
             graphics.renderItem(preview, contentX + 18, top + 58);
